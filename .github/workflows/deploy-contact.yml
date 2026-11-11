@@ -1,0 +1,41 @@
+name: Deploy visitor form to XServer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'contact.html'
+      - '.github/workflows/deploy-contact.yml'
+permissions:
+  contents: read
+concurrency:
+  group: deploy-contact-xserver
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload contact.html and verify
+        env:
+          SSH_KEY: ${{ secrets.XSERVER_SSH_KEY }}
+          SSH_HOST: ${{ secrets.XSERVER_HOST }}
+          SSH_USER: ${{ secrets.XSERVER_USER }}
+          SSH_PORT: ${{ secrets.XSERVER_PORT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SSH_KEY" && test -n "$SSH_HOST" && test -n "$SSH_USER" && test -n "$SSH_PORT"
+          ! grep -Fq '<option value="12月16日">' contact.html
+          install -d -m 700 "$HOME/.ssh"
+          keyfile=$(mktemp)
+          trap 'rm -f "$keyfile"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$keyfile"
+          chmod 600 "$keyfile"
+          ssh-keyscan -T 8 -p "$SSH_PORT" -H "$SSH_HOST" > "$HOME/.ssh/known_hosts" 2>/dev/null
+          test -s "$HOME/.ssh/known_hosts"
+          remote="$HOME/bni-danjiri.jp/public_html/contact.html"
+          ssh -i "$keyfile" -p "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" 'test -f "$HOME/bni-danjiri.jp/public_html/contact.html"'
+          scp -i "$keyfile" -P "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes contact.html "$SSH_USER@$SSH_HOST:bni-danjiri.jp/public_html/contact.html.new"
+          ssh -i "$keyfile" -p "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" 'set -eu; cd "$HOME/bni-danjiri.jp/public_html"; cp -p contact.html contact.html.backup-before-20261111; mv contact.html.new contact.html; if grep -Fq "12月16日" contact.html; then echo "DATE_STILL_PRESENT"; exit 1; fi; echo "DEPLOY_OK"'
