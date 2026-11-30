@@ -320,6 +320,12 @@ body {font-family:"Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif;bac
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/public-member-header.css?v=20261105shared1">
     <link rel="stylesheet" href="css/member-login-entry.css?v=20261105b">
+
+    <style id="danjiri-photo-first-order">
+      /* Put members with real portraits ahead of members using an unregistered-photo placeholder. */
+      .category-section .members-grid > .member-card { order: 0; }
+      .category-section .members-grid > .member-card:has(.avatar-img[src*="member-avatar-placeholder"]) { order: 1; }
+    </style>
 </head>
 <body>
     <div id="danjiri-shared-header"></div>
@@ -964,5 +970,6 @@ body {font-family:"Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif;bac
     </script>
 
 <footer class="footer ej-members-footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 BNI だんじりチャプター. All Rights Reserved.</p><p class="footer-disclaimer">BNI®およびGivers Gain®は、BNI Global, LLCの登録商標です。</p><p class="ej-website-credit">Webサイト企画・デザイン・システム開発：<strong>Enter Japan（遠藤大輔）</strong><span>&copy; 2026 Enter Japan — Original Web Design &amp; Development</span></p></div></div></footer>
+    <script src="js/photo-first-members.js?v=20261130a" defer></script>
 </body>
 </html>
