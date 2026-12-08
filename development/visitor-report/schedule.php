@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+return [
+    'timezone'=>'Asia/Tokyo',
+    'weekday'=>1,
+    'hour'=>9,
+    'minute'=>0,
+    'target'=>3,
+    'zero_warning'=>true,
+    'special_notice'=>true,
+    'schedule'=>[
+        '2026-12-09'=>'regular',
+        '2026-12-16'=>'momentum',
+        '2026-12-23'=>'regular',
+        '2026-12-30'=>'holiday',
+        '2027-01-06'=>'regular',
+        '2027-01-13'=>'regular',
+    ],
+];
