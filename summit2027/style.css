@@ -167,3 +167,11 @@
 
 /* Japanese event title: preserve the existing composition and responsive layout. */
 .brand,.event-lockup>span{font-family:inherit;letter-spacing:-.055em}.event-lockup>span{font-style:normal;line-height:1.2}
+
+/* Hero refinement: one brand name, one leading headline. */
+.brand{color:var(--red)}
+.brand:hover{color:var(--deep)}
+.hero-eyebrow{padding-left:16px;margin:0 0 16px 8px;color:var(--deep);max-width:100%}
+.hero-eyebrow>span{font-family:var(--font);font-size:clamp(14px,1.45vw,21px);font-weight:800;font-style:normal;line-height:1.35;letter-spacing:.015em;white-space:normal}
+.hero-eyebrow:before{width:3px}
+@media(max-width:760px){.hero-eyebrow{margin-left:4px;margin-bottom:10px;padding-left:10px}.hero-eyebrow>span{font-size:clamp(13px,3.7vw,16px)}}
