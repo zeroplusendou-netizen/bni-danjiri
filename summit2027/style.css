@@ -164,3 +164,6 @@
 @media(min-width:761px){.squad-photo{height:clamp(170px,16vw,245px)}}
 
 .session small{transform:skew(9deg);font-weight:750;font-size:clamp(11px,1.12vw,15px);margin-top:4px;line-height:1.3;color:var(--deep)}
+
+/* Japanese event title: preserve the existing composition and responsive layout. */
+.brand,.event-lockup>span{font-family:inherit;letter-spacing:-.055em}.event-lockup>span{font-style:normal;line-height:1.2}
