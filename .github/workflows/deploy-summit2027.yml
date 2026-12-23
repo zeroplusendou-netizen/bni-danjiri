@@ -1,0 +1,46 @@
+name: Deploy summit2027 LP to XServer
+on:
+  push:
+    branches: [deploy/summit2027]
+    paths:
+      - 'summit2027/**'
+      - '.github/workflows/deploy-summit2027.yml'
+permissions:
+  contents: read
+concurrency:
+  group: deploy-summit2027-xserver
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload only summit2027 and verify
+        shell: bash
+        env:
+          SSH_KEY: ${{ secrets.XSERVER_SSH_KEY }}
+          SSH_HOST: ${{ secrets.XSERVER_HOST }}
+          SSH_USER: ${{ secrets.XSERVER_USER }}
+          SSH_PORT: ${{ secrets.XSERVER_PORT }}
+        run: |
+          set -euo pipefail
+          test -n "$SSH_KEY" && test -n "$SSH_HOST" && test -n "$SSH_USER" && test -n "$SSH_PORT"
+          test -f summit2027/index.html
+          grep -Fq 'noindex,nofollow' summit2027/index.html
+          grep -Fq "form-action 'none'" summit2027/index.html
+          test -f summit2027/style.css && test -f summit2027/script.js
+          install -d -m 700 "$HOME/.ssh"
+          keyfile=$(mktemp)
+          trap 'rm -f "$keyfile"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$keyfile"
+          chmod 600 "$keyfile"
+          ssh-keyscan -T 8 -p "$SSH_PORT" -H "$SSH_HOST" > "$HOME/.ssh/known_hosts" 2>/dev/null
+          test -s "$HOME/.ssh/known_hosts"
+          ssh_cmd=(ssh -i "$keyfile" -p "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$SSH_USER@$SSH_HOST")
+          tar -C summit2027 -cf - . | "${ssh_cmd[@]}" 'set -eu; root="$HOME/bni-danjiri.jp/public_html"; test -d "$root"; test -f "$root/index.html"; target="$root/summit2027"; test ! -e "$target" && test ! -L "$target"; stage=$(mktemp -d "$HOME/.summit2027.XXXXXXXX"); trap "rm -rf -- \"\$stage\"" EXIT; tar -xf - -C "$stage"; test -s "$stage/index.html"; test -s "$stage/style.css"; test -s "$stage/script.js"; test -s "$stage/assets/hero.webp"; chmod 755 "$stage"; mv -T -n -- "$stage" "$target"; test ! -e "$stage"; test -f "$target/index.html"; echo SUMMIT_DEPLOY_OK'
+          for f in index.html style.css script.js assets/hero.webp assets/ogp.jpg; do
+            curl --fail --silent --show-error --location --retry 2 --max-time 20 "https://bni-danjiri.jp/summit2027/$f" -o /tmp/summit-check
+            cmp --silent "summit2027/$f" /tmp/summit-check
+          done
+          echo SUMMIT_PUBLIC_VERIFIED
