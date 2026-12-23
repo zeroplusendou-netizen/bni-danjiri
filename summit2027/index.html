@@ -7,7 +7,7 @@
 <meta name="description" content="ビジネス未来サミット。2027年2月3日、大阪産業創造館で開催する経営者・事業者のためのビジネス交流イベント。主催 BNIだんじりチャプター。">
 <meta name="theme-color" content="#c9002a">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="form-action https://script.google.com/macros/s/AKfycbzF6MuakD9SGPB3W2ihJox_o4teLn2iUi_-YdA9grZR8GPhu7_izJlqHXz-rC_m67EU/exec https://script.googleusercontent.com">
 <meta property="og:title" content="ビジネス未来サミット">
 <meta property="og:description" content="あなたの事業に、次の一手を。2027.2.3｜大阪産業創造館｜BNIだんじりチャプター">
 <meta property="og:type" content="website">
@@ -177,8 +177,8 @@
       <div class="faq-list" data-reveal>
         <details><summary>どのような方におすすめですか？</summary><p>仕事や顧客との接点を増やしたい方、協業先を探している方、経営課題の解決や新しい発想につながる交流をしたい経営者・事業者の方におすすめです。</p></details>
         <details><summary>当日までに準備しておくとよいことは？</summary><p>名刺や事業の紹介資料があると交流がスムーズです。また、自社の強み、解決したい課題、つながりたい業種を考えておくと、未来共創会議をより有意義に活用できます。</p></details>
-        <details><summary>参加費には何が含まれますか？</summary><p>参加費は4,000円で、お弁当・飲み物が含まれます。</p></details>
-        <details><summary>参加申し込みはどのように行いますか？</summary><p>ページ最下部の申し込みフォームに必要事項をご入力ください。現在はプレビュー段階のため、正式な受付は開始していません。</p></details>
+        <details><summary>参加費には何が含まれますか？</summary><p>参加費は4,000円で、お弁当・飲み物が含まれます。当日、会場受付にて現金でお支払いください。</p></details>
+        <details><summary>参加申し込みはどのように行いますか？</summary><p>ページ最下部の申し込みフォームに必要事項をご入力ください。入力確認のうえ送信すると、受付番号と開催詳細を記載したメールが届きます。メールが届かない場合は迷惑メールフォルダもご確認いただき、ご紹介者または事務局へお問い合わせください。</p></details>
       </div>
     </div>
   </section>
@@ -189,8 +189,10 @@
       <div class="form-event">
         <div><b>ビジネス未来サミット</b><p>2027年2月3日（水）｜大阪産業創造館</p></div><strong>4,000円<small>お弁当・飲み物付</small></strong>
       </div>
-      <p class="preview-note" id="preview-note" role="status">現在は受付前のプレビューです。フォームを入力・確認できますが、個人情報は送信・保存されません。</p>
-      <form id="application-form">
+      <p class="preview-note" id="preview-note" role="status">参加費は当日、会場受付で現金払いです。申し込み完了後、ご登録のメールアドレスへ開催詳細をお送りします。</p>
+      <form id="application-form" action="https://script.google.com/macros/s/AKfycbzF6MuakD9SGPB3W2ihJox_o4teLn2iUi_-YdA9grZR8GPhu7_izJlqHXz-rC_m67EU/exec" method="post">
+        <input type="hidden" name="eventCode" value="bni-danjiri-summit2027">
+        <div hidden aria-hidden="true"><label>入力不要<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="fields">
           <div class="field"><label for="name">お名前 <span class="required">必須</span></label><input id="name" name="name" autocomplete="name" placeholder="山田 太郎" required maxlength="80"></div>
           <div class="field"><label for="company">貴社名・屋号 <span class="optional">任意</span></label><input id="company" name="company" autocomplete="organization" placeholder="株式会社〇〇" maxlength="120"></div>
@@ -202,21 +204,21 @@
           <div class="field full"><label for="challenge">現在の課題・つながりたい業種 <span class="optional">任意</span></label><textarea id="challenge" name="challenge" rows="3" maxlength="1000" placeholder="どのようなビジネスの課題やご希望がありますか？"></textarea></div>
           <div class="field full"><label for="note">備考・ご質問 <span class="optional">任意</span></label><textarea id="note" name="note" rows="2" maxlength="1000" placeholder="その他、ご質問など"></textarea></div>
         </div>
-        <label class="check"><input type="checkbox" name="acknowledgement" required><span>申し込み内容を確認するためのプレビューであり、現時点では申し込みが確定しないことを確認しました。</span></label>
+        <label class="check"><input type="checkbox" name="acknowledgement" value="yes" required><span>ご登録の情報を本イベントの受付・運営・ご連絡のために利用することに同意します。</span></label>
         <button type="submit" class="button form-button" disabled>入力内容を確認する <span aria-hidden="true">›</span></button>
-        <p class="form-help">受付開始後は、ご登録内容をもとに主催者よりご案内します。</p>
+        <p class="form-help">ご不明点は、まずご紹介者へご連絡ください。事務局：<a href="mailto:info@bni-danjiri.jp">info@bni-danjiri.jp</a></p>
       </form>
       <section id="review" class="review" hidden tabindex="-1" aria-labelledby="review-title">
         <h3 id="review-title">入力内容の確認</h3><dl id="review-list"></dl>
-        <div class="review-actions"><button type="button" class="outline-button" id="edit">修正する</button><button type="button" class="button" id="finish">プレビュー確認完了</button></div>
+        <div class="review-actions"><button type="button" class="outline-button" id="edit">修正する</button><button type="button" class="button" id="finish">申し込みを確定する</button></div>
       </section>
-      <section id="complete" class="review" hidden tabindex="-1"><h3>入力確認が完了しました</h3><p>プレビューのため、申し込みは送信されていません。受付開始後に正式にお申し込みください。</p><button type="button" class="outline-button" id="restart">フォームに戻る</button></section>
-      <noscript><p>入力確認にはJavaScriptが必要です。現在はプレビューのため、送信できません。</p></noscript>
+      <section id="complete" class="review" hidden tabindex="-1" role="status"><h3>申し込みを送信しています</h3><p>受付結果の表示までお待ちください。</p></section>
+      <noscript><p>お申し込みにはJavaScriptを有効にしてください。</p></noscript>
     </div>
   </section>
 </main>
 <footer><p>主催：BNIだんじりチャプター</p><small>制作・著作権：Enter Japan　© 2027 Enter Japan</small></footer>
 <div class="mobile-cta hide"><a class="button" href="#apply">参加を申し込む <span aria-hidden="true">›</span></a></div>
-<script src="script.js?v=b175654355fb" defer></script>
+<script src="script.js?v=384bb74c1915" defer></script>
 </body>
 </html>

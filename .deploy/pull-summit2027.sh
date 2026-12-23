@@ -74,7 +74,11 @@ done < "$stage/manifest"
 for f in index.html style.css script.js assets/hero.webp assets/ogp.jpg; do [[ -n "${seen[$f]+yes}" ]] || die "Required file absent: $f"; done
 (cd "$stage/site" && sha256sum --strict --quiet -c "$stage/manifest") || die "Release verification failed"
 grep -Fq 'noindex,nofollow' "$stage/site/index.html" || die "Preview indexing rule missing"
-grep -Fq "form-action 'none'" "$stage/site/index.html" || die "Preview form protection missing"
+# Permit the preview lock or the exact Summit registration endpoint only.
+if ! grep -Fxq "<meta http-equiv=\"Content-Security-Policy\" content=\"form-action 'none'\">" "$stage/site/index.html"; then
+  grep -Fxq '<meta http-equiv="Content-Security-Policy" content="form-action https://script.google.com/macros/s/AKfycbzF6MuakD9SGPB3W2ihJox_o4teLn2iUi_-YdA9grZR8GPhu7_izJlqHXz-rC_m67EU/exec https://script.googleusercontent.com">' "$stage/site/index.html" || die "Unapproved form action"
+  grep -Fxq '      <form id="application-form" action="https://script.google.com/macros/s/AKfycbzF6MuakD9SGPB3W2ihJox_o4teLn2iUi_-YdA9grZR8GPhu7_izJlqHXz-rC_m67EU/exec" method="post">' "$stage/site/index.html" || die "Unapproved registration form"
+fi
 find "$stage/site" -type d -exec chmod 755 {} +
 find "$stage/site" -type f -exec chmod 644 {} +
 if [[ -d "$target" ]]; then

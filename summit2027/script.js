@@ -22,8 +22,20 @@ form.addEventListener('submit',event=>{
   form.hidden=true;review.hidden=false;review.focus({preventScroll:true});review.scrollIntoView({block:'start',behavior:'smooth'});
 });
 document.querySelector('#edit').addEventListener('click',()=>{review.hidden=true;form.hidden=false;document.querySelector('#name').focus({preventScroll:true});form.scrollIntoView({block:'start',behavior:'smooth'});});
-document.querySelector('#finish').addEventListener('click',()=>{review.hidden=true;list.replaceChildren();form.reset();complete.hidden=false;complete.focus({preventScroll:true});complete.scrollIntoView({block:'center',behavior:'smooth'});});
-document.querySelector('#restart').addEventListener('click',()=>{complete.hidden=true;form.hidden=false;document.querySelector('#name').focus({preventScroll:true});form.scrollIntoView({block:'start',behavior:'smooth'});});
+const finish=document.querySelector('#finish');
+let submitting=false;
+finish.addEventListener('click',()=>{
+  if(submitting)return;
+  form.hidden=false;
+  if(!form.reportValidity()){review.hidden=true;return;}
+  submitting=true;finish.disabled=true;document.querySelector('#edit').disabled=true;
+  form.hidden=true;review.hidden=true;complete.hidden=false;
+  complete.focus({preventScroll:true});complete.scrollIntoView({block:'center',behavior:'smooth'});
+  HTMLFormElement.prototype.submit.call(form);
+});
+window.addEventListener('pageshow',()=>{
+  if(submitting){submitting=false;finish.disabled=false;document.querySelector('#edit').disabled=false;complete.hidden=true;review.hidden=false;}
+});
 const floating=document.querySelector('.mobile-cta'),apply=document.querySelector('#apply');
 const heroSection=document.querySelector('.hero');
 function updateFloating(){
@@ -106,7 +118,7 @@ matchApply.addEventListener('click',()=>{
   const theme=themes[selectedTheme];
   const interest=document.querySelector('#interest'),challenge=document.querySelector('#challenge');
   if(review.hidden===false){review.hidden=true;form.hidden=false;}
-  if(complete.hidden===false){complete.hidden=true;form.hidden=false;}
+  if(submitting)return;
   interest.value=theme.interest;
   if(!challenge.value.trim()||challenge.value===autoChallenge){challenge.value=theme.challenge;autoChallenge=theme.challenge;}
   apply.scrollIntoView({block:'start',behavior:motionQuery.matches?'auto':'smooth'});

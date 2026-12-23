@@ -1,6 +1,6 @@
 # XServer pull deployment pilot (summit2027)
 
-Purpose: publish reviewed static release files without repeated browser login or inbound SSH. The official site root, other LPs, app/member data, authentication and server settings are excluded. No GitHub or XServer passwords are required for the public repository pull. Form remains in preview mode: noindex and form-action none.
+Purpose: publish reviewed static release files without repeated browser login or inbound SSH. The official site root, other LPs, app/member data, authentication and server settings are excluded. No GitHub or XServer passwords are required for the public repository pull. Indexing remains disabled. The installer accepts either the original locked preview or the exact reviewed Summit registration form action (and the Google response redirect domain). No other event form or data destination is authorized.
 
 ## One-time server installation
 Install the trusted copy of `pull-summit2027.sh` outside public_html, e.g. `$HOME/.danjiri-deploy/pull-summit2027.sh` (mode 700). Use the SHA-256 recorded when this specific script was reviewed. XServer server-panel Cron: every 10 minutes, command `/bin/bash "$HOME/.danjiri-deploy/pull-summit2027.sh"`. Confirm the actual account's HOME, public root, required programs, and cron environment. The recurring process fetches static data only, never executes code pulled from the repository; logs contain no credentials.

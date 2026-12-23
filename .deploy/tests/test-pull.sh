@@ -57,3 +57,18 @@ echo 'PASS checksum rejection and untouched public root'
 printf '%064d  ../index.html\n' 0 >> "$FIXTURE/.deploy/summit2027.sha256"
 if bash "$temp/pull.sh"; then echo 'FAILED path traversal guard'; exit 1; fi
 echo 'PASS path traversal blocked'
+
+# A correctly checksummed but unauthorized form target must not publish.
+cp "$root/summit2027/index.html" "$FIXTURE/summit2027/index.html"
+sed -i 's|https://script.google.com/macros/s/[^/"]*/exec|https://example.invalid/submit|g' "$FIXTURE/summit2027/index.html"
+(cd "$FIXTURE/summit2027"; find . -type f -printf '%P\0' | sort -z | xargs -0 sha256sum) > "$FIXTURE/.deploy/summit2027.sha256"
+printf '%040d\n' 4 > "$FIXTURE/sha"
+if bash "$temp/pull.sh"; then echo 'FAILED unauthorized form guard'; exit 1; fi
+echo 'PASS unauthorized form blocked'
+# Confirm the locked preview can also be safely deployed, for rollback.
+sed -i "s|<meta http-equiv=\"Content-Security-Policy\".*|<meta http-equiv=\"Content-Security-Policy\" content=\"form-action 'none'\">|" "$FIXTURE/summit2027/index.html"
+sed -i 's|<form id="application-form" action=".*" method="post">|<form id="application-form">|' "$FIXTURE/summit2027/index.html"
+(cd "$FIXTURE/summit2027"; find . -type f -printf '%P\0' | sort -z | xargs -0 sha256sum) > "$FIXTURE/.deploy/summit2027.sha256"
+printf '%040d\n' 5 > "$FIXTURE/sha"
+bash "$temp/pull.sh"
+echo 'PASS locked preview rollback'
