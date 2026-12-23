@@ -1,0 +1,45 @@
+name: Verify XServer pull deployment (summit2027)
+on:
+  push:
+    branches: [release/summit2027]
+    paths:
+      - 'summit2027/**'
+      - '.deploy/summit2027.sha256'
+      - '.github/workflows/verify-summit-release.yml'
+permissions:
+  contents: read
+concurrency:
+  group: summit2027-public-verification
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release and deployment protection
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd summit2027 && sha256sum --strict -c ../.deploy/summit2027.sha256)
+          bash .deploy/tests/test-pull.sh
+      - name: Wait for XServer to acquire approved release; verify public files
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp)
+          trap 'rm -f "$tmp"' EXIT
+          for attempt in $(seq 1 16); do
+            complete=1
+            while read -r expected file; do
+              if ! curl --fail --silent --show-error --max-time 12 "https://bni-danjiri.jp/summit2027/$file" -o "$tmp" 2>/dev/null ||
+                [[ "$(sha256sum "$tmp" | cut -d' ' -f1)" != "$expected" ]]; then
+                complete=0
+                break
+              fi
+            done < .deploy/summit2027.sha256
+            if (( complete == 1 )); then echo SUMMIT2027_PUBLIC_VERIFIED; exit 0; fi
+            sleep 45
+          done
+          echo 'Publication not verified. Check server cron and deployment status.' >&2
+          exit 1
