@@ -25,7 +25,18 @@ document.querySelector('#edit').addEventListener('click',()=>{review.hidden=true
 document.querySelector('#finish').addEventListener('click',()=>{review.hidden=true;list.replaceChildren();form.reset();complete.hidden=false;complete.focus({preventScroll:true});complete.scrollIntoView({block:'center',behavior:'smooth'});});
 document.querySelector('#restart').addEventListener('click',()=>{complete.hidden=true;form.hidden=false;document.querySelector('#name').focus({preventScroll:true});form.scrollIntoView({block:'start',behavior:'smooth'});});
 const floating=document.querySelector('.mobile-cta'),apply=document.querySelector('#apply');
-if('IntersectionObserver' in window){new IntersectionObserver(entries=>{floating.classList.toggle('hide',entries.some(e=>e.isIntersecting));},{threshold:0.01}).observe(apply);}
+const heroSection=document.querySelector('.hero');
+function updateFloating(){
+  const viewportHeight=window.innerHeight;
+  const visible=element=>{const rect=element.getBoundingClientRect();return rect.bottom>1&&rect.top<viewportHeight-1;};
+  floating.classList.toggle('hide',visible(heroSection)||visible(apply));
+}
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(updateFloating,{threshold:0});
+  observer.observe(heroSection);observer.observe(apply);
+}else{window.addEventListener('scroll',updateFloating,{passive:true});}
+window.addEventListener('resize',updateFloating,{passive:true});
+updateFloating();
 
 form.querySelector('button[type="submit"]').disabled=false;
 
