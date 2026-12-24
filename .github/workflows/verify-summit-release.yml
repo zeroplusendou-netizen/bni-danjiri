@@ -43,3 +43,11 @@ jobs:
           done
           echo 'Publication not verified. Check server cron and deployment status.' >&2
           exit 1
+      - name: Install mobile browser engines
+        shell: bash
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium webkit
+      - name: Verify live invitation and mobile application journey
+        shell: bash
+        run: node .deploy/tests/mobile-invitation.cjs
