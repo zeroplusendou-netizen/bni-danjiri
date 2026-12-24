@@ -18,9 +18,10 @@ async function run(test) {
   let context;
   try {
     context=await browser.newContext({...test.options, serviceWorkers:'block'});
-    let fakePost=null;
+    let fakePost=null, resolvePost;
+    const capturedPost=new Promise(resolve=>{resolvePost=resolve;});
     // NEVER transmit test form data. Intercept every non-GET/HEAD request,
-    // allowing ONLY a synthetic response to the existing verified form endpoint.
+    // recording the existing verified form endpoint locally and aborting the request.
     await context.route('**/*',async route=>{
       const req=route.request();
       if(req.method()==='GET'||req.method()==='HEAD'){
@@ -29,7 +30,9 @@ async function run(test) {
       }
       if(req.method()==='POST' && new URL(req.url()).hostname==='script.google.com' && req.url().includes('/macros/s/') && req.url().endsWith('/exec')){
         fakePost=new URLSearchParams(req.postData()||'');
-        return route.fulfill({status:200,contentType:'text/html; charset=UTF-8',body:'<!doctype html><title>LOCAL TEST ONLY</title><h1>TEST POST INTERCEPTED — NOT REGISTERED</h1>'});
+        console.log('Intercepted test POST (no network): '+test.name);
+        resolvePost(fakePost);
+        return route.abort('blockedbyclient');
       }
       return route.abort();
     });
@@ -75,8 +78,9 @@ async function run(test) {
     await page.locator('#edit').tap();
     assert.equal(await page.locator('#name').inputValue(),'モバイル動作テスト');
     await page.locator('#application-form button[type="submit"]').tap();
-    await page.locator('#finish').tap();
-    await page.getByText('TEST POST INTERCEPTED — NOT REGISTERED').waitFor();
+    await page.locator('#finish').tap({noWaitAfter:true}).catch(error=>{if(!fakePost) throw error;});
+    let timer;
+    try {await Promise.race([capturedPost,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('No intercepted form POST: '+test.name)),10000)})]);} finally{clearTimeout(timer);}
     assert.equal(fakePost.get('eventCode'),'bni-danjiri-summit2027');
     assert.equal(fakePost.get('email'),'mobile-test@example.invalid');
     assert.equal(fakePost.get('acknowledgement'),'yes');
@@ -84,4 +88,4 @@ async function run(test) {
     console.log('PASS '+test.name+': OGP, gate visible, open, mobile image, no horizontal overflow, LP navigation, direct form anchor, validation, review, edit, mock POST (no registration)');
   } finally { if(context) await context.close(); await browser.close(); }
 }
-(async()=>{for(const test of cases) await run(test)})().catch(error=>{console.error(error);process.exit(1)});
+(async()=>{const results=await Promise.allSettled(cases.map(run));let failed=0;results.forEach((r,i)=>{if(r.status==='rejected'){failed++;console.error('FAIL '+cases[i].name, r.reason)}});if(failed)process.exit(1)})().catch(error=>{console.error(error);process.exit(1)});

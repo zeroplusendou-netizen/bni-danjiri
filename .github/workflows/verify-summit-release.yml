@@ -5,6 +5,7 @@ on:
     paths:
       - 'summit2027/**'
       - '.deploy/summit2027.sha256'
+      - '.deploy/tests/mobile-invitation.cjs'
       - '.github/workflows/verify-summit-release.yml'
 permissions:
   contents: read
