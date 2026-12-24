@@ -55,6 +55,15 @@ async function run(test) {
     await bounds(page,'.letter-actions .action-secondary');
     await page.locator('.action-primary').tap();
     await page.waitForURL(base);
+    await bounds(page,'#concept');
+    await bounds(page,'#co-title');
+    await bounds(page,'.co-steps');
+    await bounds(page,'.timeline-feature');
+    await bounds(page,'.arrival-notice');
+    assert.match(await page.locator('#concept').innerText(),/今回の最大の目玉/);
+    assert.match(await page.locator('#concept').innerText(),/11:30 START/);
+    assert.match(await page.locator('#concept').innerText(),/ゲストの皆様/);
+    assert.match(await page.locator('.arrival-notice').innerText(),/10:00までに会場へお越しください/);
     await page.locator('.menu-toggle').tap();
     await page.locator('#nav').getByRole('link',{name:'招待状',exact:true}).tap();
     await page.waitForURL(base+'invite.html');
