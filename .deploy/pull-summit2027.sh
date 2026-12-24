@@ -61,7 +61,7 @@ declare -A seen
 total=0
 while read -r hash file extra; do
   [[ "$hash" =~ ^[a-f0-9]{64}$ && -z "${extra:-}" ]] || die "Malformed manifest"
-  [[ "$file" =~ ^(index\.html|style\.css|script\.js|assets/[A-Za-z0-9_-]+\.(webp|jpg|jpeg|png|avif|gif|svg|ico|woff2))$ ]] || die "File not approved: $file"
+  [[ "$file" =~ ^(index\.html|invite\.html|style\.css|script\.js|assets/[A-Za-z0-9_-]+\.(webp|jpg|jpeg|png|avif|gif|svg|ico|woff2))$ ]] || die "File not approved: $file"
   [[ -z "${seen[$file]+yes}" ]] || die "Duplicate file: $file"
   seen[$file]=1
   fetch "$base/summit2027/$file" "$stage/site/$file"
@@ -78,6 +78,12 @@ grep -Fq 'noindex,nofollow' "$stage/site/index.html" || die "Preview indexing ru
 if ! grep -Fxq "<meta http-equiv=\"Content-Security-Policy\" content=\"form-action 'none'\">" "$stage/site/index.html"; then
   grep -Fxq '<meta http-equiv="Content-Security-Policy" content="form-action https://script.google.com/macros/s/AKfycbzF6MuakD9SGPB3W2ihJox_o4teLn2iUi_-YdA9grZR8GPhu7_izJlqHXz-rC_m67EU/exec https://script.googleusercontent.com">' "$stage/site/index.html" || die "Unapproved form action"
   grep -Fxq '      <form id="application-form" action="https://script.google.com/macros/s/AKfycbzF6MuakD9SGPB3W2ihJox_o4teLn2iUi_-YdA9grZR8GPhu7_izJlqHXz-rC_m67EU/exec" method="post">' "$stage/site/index.html" || die "Unapproved registration form"
+fi
+# The invitation is a static, read-only entrance; no additional form destination is permitted.
+if [[ -n "${seen[invite.html]+yes}" ]]; then
+  grep -Fq 'noindex,nofollow' "$stage/site/invite.html" || die "Invitation indexing rule missing"
+  grep -Fxq "<meta http-equiv=\"Content-Security-Policy\" content=\"form-action 'none'\">" "$stage/site/invite.html" || die "Invitation submission must remain disabled"
+  if grep -Eiq '<form([[:space:]>])' "$stage/site/invite.html"; then die "Invitation cannot contain a form"; fi
 fi
 find "$stage/site" -type d -exec chmod 755 {} +
 find "$stage/site" -type f -exec chmod 644 {} +

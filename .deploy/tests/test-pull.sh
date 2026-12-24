@@ -72,3 +72,10 @@ sed -i 's|<form id="application-form" action=".*" method="post">|<form id="appli
 printf '%040d\n' 5 > "$FIXTURE/sha"
 bash "$temp/pull.sh"
 echo 'PASS locked preview rollback'
+# Invite page can never introduce a form or relax its form-action lock.
+cp "$root/summit2027/invite.html" "$FIXTURE/summit2027/invite.html"
+printf '\n<form action="https://example.invalid/submit"></form>\n' >> "$FIXTURE/summit2027/invite.html"
+(cd "$FIXTURE/summit2027"; find . -type f -printf '%P\0' | sort -z | xargs -0 sha256sum) > "$FIXTURE/.deploy/summit2027.sha256"
+printf '%040d\n' 6 > "$FIXTURE/sha"
+if bash "$temp/pull.sh"; then echo 'FAILED invitation form guard'; exit 1; fi
+echo 'PASS invitation form blocked'
