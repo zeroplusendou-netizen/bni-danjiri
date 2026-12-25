@@ -24,6 +24,10 @@ async function run(test) {
     // recording the existing verified form endpoint locally and aborting the request.
     await context.route('**/*',async route=>{
       const req=route.request();
+      // Stub the official LIFF SDK: never access real recipients or send a message during CI.
+      if(req.method()==='GET' && req.url()==='https://static.line-scdn.net/liff/edge/2/sdk.js'){
+        return route.fulfill({contentType:'application/javascript',body:`window.liff={init:async o=>{window.__liffInit=o},isLoggedIn:()=>true,isApiAvailable:name=>name==='shareTargetPicker',shareTargetPicker:async (messages,options)=>{window.__sharedCard={messages,options};window.__shareCount=(window.__shareCount||0)+1;return window.__shareCount===1?undefined:{status:'success'}}};`});
+      }
       if(req.method()==='GET'||req.method()==='HEAD'){
         if(!req.url().startsWith(base)) return route.abort();
         return route.continue();
@@ -39,7 +43,31 @@ async function run(test) {
     const page=await context.newPage();
     const jsErrors=[];
     page.on('pageerror',e=>jsErrors.push(e.message));
-    await page.goto(base+'invite.html',{waitUntil:'domcontentloaded'});
+    await page.goto(base+'invite.html?share=1',{waitUntil:'domcontentloaded'});
+    await page.locator('#share-page').waitFor({state:'visible'});
+    assert.equal(await page.locator('#gate').isVisible(),false);
+    assert.equal(await page.locator('#letter-page').isVisible(),false);
+    const send=page.locator('#send-line-card');
+    await send.waitFor({state:'visible'});
+    await page.waitForFunction(()=>!document.getElementById('send-line-card').disabled);
+    await bounds(page,'.share-preview');
+    await bounds(page,'#send-line-card');
+    await page.locator('.share-preview img').waitFor({state:'visible'});
+    await page.waitForFunction(()=>{const i=document.querySelector('.share-preview img');return i.complete&&i.naturalWidth>0});
+    assert.match(await page.evaluate(()=>window.__liffInit.liffId),/^[0-9]+-[a-zA-Z0-9]+$/);
+    await send.tap();
+    await page.waitForFunction(()=>document.getElementById('share-status').textContent.includes('キャンセル'));
+    await send.tap();
+    await page.waitForFunction(()=>document.getElementById('share-status').textContent.includes('送信しました'));
+    const shared=await page.evaluate(()=>window.__sharedCard);
+    assert.equal(shared.messages.length,1);assert.equal(shared.messages[0].type,'flex');
+    assert.equal(shared.messages[0].contents.hero.url,expectedImage);
+    assert.equal(shared.messages[0].contents.hero.action.uri,base+'invite.html');
+    assert.equal(shared.messages[0].contents.footer.contents[0].action.uri,base+'invite.html');
+    assert.equal(shared.options.isMultiple,true);
+    assert.equal(await page.locator('#share-fallback').getAttribute('href'),'https://line.me/R/share?text='+encodeURIComponent(base+'invite.html'));
+    console.log('PASS '+test.name+': share screen, image, official picker mock success/cancel, both card links, fallback (NO LINE sends)');
+    await page.goto(shared.messages[0].contents.hero.action.uri,{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),expectedImage);
     assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'),expectedImage);
     const image=await context.request.get(expectedImage); assert.equal(image.status(),200); assert.match(image.headers()['content-type'],/image\/jpeg/i);

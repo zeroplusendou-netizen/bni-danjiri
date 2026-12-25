@@ -26,7 +26,9 @@
 <meta name="twitter:image:alt" content="ビジネス未来サミット 特別招待状 2027年2月3日 BNIだんじりチャプター">
 <link rel="icon" href="assets/favicon-bni.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="assets/apple-touch-bni.png" sizes="180x180">
+<script>if(new URLSearchParams(location.search).get("share")==="1")document.documentElement.classList.add("share-mode");</script>
 <style>
+.share-mode #gate,.share-mode #letter-page{display:none!important}
 :root{--red:#c8102e;--deep:#83001d;--night:#23000c;--gold:#d8b775;--paper:#fffdfa;--ink:#24201e;--soft:#746660}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--ink);background:#fff6f1;-webkit-font-smoothing:antialiased;overflow-x:hidden}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}a{color:inherit;text-underline-offset:.2em}button:focus-visible,a:focus-visible{outline:3px solid #dcae4e;outline-offset:5px}.big-serif{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",Georgia,serif}.english{font-family:Georgia,"Times New Roman",serif;letter-spacing:.16em;font-weight:600} [hidden]{display:none!important}
 .gate{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;overflow:hidden;padding:max(22px,env(safe-area-inset-top)) 18px max(26px,env(safe-area-inset-bottom));color:white;background:radial-gradient(ellipse at 50% 38%,#a51d3c 0%,#77001e 37%,#430012 79%,#23000b 100%)}
@@ -58,11 +60,30 @@
 @media(max-width:480px) and (max-height:680px){.gate-brand{margin-bottom:6px}.gate-intro{margin-top:10px}.envelope-btn{padding-top:30px;gap:16px;width:min(100%,340px)}.gate-chapter{margin-top:3px}.open-cta{min-height:52px}.gate-skip{margin-top:2px}}
 @media(max-width:360px){.letter h2{font-size:18px}.letter-banner{min-height:140px}.banner-message{font-size:21px;padding:10px}.event-date{font-size:21px}.event dl{grid-template-columns:47px minmax(0,1fr)}.letter-message{font-size:14px}.gate-intro{font-size:13px}.invite-en{font-size:10px}.letter-top{font-size:13px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.spark{display:none}}
+
+.share-page{min-height:100vh;min-height:100svh;padding:max(25px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,#a7193e,#72001c 45%,#28000c 100%);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:18px}.share-page h1{font-size:clamp(23px,6vw,32px);line-height:1.35;margin:0}.share-page p{margin:0;line-height:1.7;font-size:14px}.share-page .share-kicker{color:#f5d7a0;font-size:12px;letter-spacing:.09em;font-weight:bold}.share-preview{width:min(100%,342px);border-radius:15px;overflow:hidden;background:#fffdfa;color:#71001d;box-shadow:0 14px 36px #20000b70;text-align:left}.share-preview img{width:100%;height:auto;display:block}.share-preview-body{padding:16px 16px 15px}.share-preview-body strong{display:block;font-size:18px;line-height:1.4}.share-preview-body p{font-size:12px;line-height:1.5;color:#47413d;margin-top:5px}.share-preview-cta{background:#b4002b;color:#fff;border-radius:6px;text-align:center;padding:12px;font-weight:800;margin-top:14px;font-size:14px}.share-controls{width:min(100%,385px);display:grid;gap:10px}.share-action{touch-action:manipulation;width:100%;border:0;border-radius:7px;min-height:56px;padding:13px 14px;font-size:17px;font-weight:900;white-space:normal;background:#06c755;color:#fff;cursor:pointer;box-shadow:0 7px 20px #20000b5e}.share-action:disabled{opacity:.65;cursor:wait}.share-controls a{display:block;min-height:44px;padding:11px 8px;color:#ffe5b5;font-size:13px}.share-status{min-height:22px;color:#fff4d6;font-size:13px;overflow-wrap:anywhere}.share-hint{max-width:342px;color:#f9e7dc;font-size:12px!important}.share-boundary{max-width:365px;border-top:1px solid #ffd8aa33;padding-top:10px;font-size:12px!important;color:#f6ddc5}.share-tools-link{font-weight:700;color:#8c1531}.share-preview a{pointer-events:none}.share-page[hidden]{display:none!important}
 </style>
 <noscript><style>.gate{display:none!important}</style></noscript>
 </head>
 <body>
 <main>
+  <section id="share-page" class="share-page" hidden aria-labelledby="share-heading">
+    <p class="share-kicker">BNIだんじりチャプター｜招致専用</p>
+    <h1 id="share-heading">特別招待カードを送る</h1>
+    <p>このカードを大切な経営者・事業者の方へ。</p>
+    <div class="share-preview" aria-label="送信される招待カードのプレビュー">
+      <img src="assets/ogp-invitation-20261224.jpg" width="1200" height="630" alt="赤い封筒と金色の封印の特別招待状" loading="lazy">
+      <div class="share-preview-body"><strong>ビジネス未来サミット2027</strong><p>2027.2.3（水）｜大阪<br>あなたの事業に、次の一手を。</p><div class="share-preview-cta">特別招待状を開封する ›</div></div>
+    </div>
+    <div class="share-controls">
+      <button type="button" class="share-action" id="send-line-card" disabled>LINEで特別招待カードを送る</button>
+      <p class="share-status" role="status" aria-live="polite" id="share-status">LINE連携を準備しています。</p>
+      <a id="share-fallback" href="#">通常のURLをLINEで送る（代替方法）</a>
+    </div>
+    <p class="share-hint">送信先を選択すると、あなたご自身のLINEからカードを送信できます。初回はLINEの利用許可画面が表示される場合があります。</p>
+    <p class="share-boundary"><a href="invite.html">ゲストに届く招待状を確認</a></p>
+    <details class="share-hint" id="privacy"><summary>個人情報の取り扱い</summary><p>送信先の選択と認証はLINE上で行います。本共有ページでは、LINEのプロフィール、連絡先、トーク内容、送信先を取得・保存しません。ただしLINEによる認証・共有の際は、LINEヤフー株式会社が同社の規約に基づき送受信関連情報を取り扱います。お問い合わせ：info@bni-danjiri.jp</p></details>
+  </section>
   <section class="gate" id="gate" aria-label="特別招待状の開封">
     <div class="particles" aria-hidden="true" id="particles"></div>
     <p class="gate-brand">ビジネス未来サミット</p>
@@ -118,7 +139,50 @@
   </section>
 </main>
 <script>
-(()=>{const gate=document.getElementById('gate'),letter=document.getElementById('letter-page'),btn=document.getElementById('open-invitation'),heading=document.getElementById('letter-title'),copy=document.getElementById('copy-invite'),status=document.getElementById('copy-status'),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let opened=false;document.body.classList.add('js-ready');letter.hidden=true;copy.hidden=false;if(!reduced){const field=document.getElementById('particles');for(let i=0;i<25;i++){const p=document.createElement('span');p.className='spark';p.style.setProperty('--size',(Math.random()*3+2)+'px');p.style.setProperty('--left',Math.random()*100+'%');p.style.setProperty('--delay',-Math.random()*9+'s');p.style.setProperty('--time',(7+Math.random()*7)+'s');p.style.setProperty('--drift',(-45+Math.random()*90)+'px');field.append(p)}}function showLetter(){gate.hidden=true;letter.hidden=false;letter.classList.add('reveal');window.scrollTo({top:0,behavior:'instant'});heading.focus({preventScroll:true});}btn.addEventListener('click',()=>{if(opened)return;opened=true;btn.setAttribute('aria-expanded','true');btn.disabled=true;if(reduced){showLetter();return}document.body.classList.add('opening');setTimeout(()=>document.body.classList.add('finish'),900);setTimeout(showLetter,1300)});copy.addEventListener('click',async()=>{const url='https://bni-danjiri.jp/summit2027/invite.html';try{if(!navigator.clipboard)throw Error('clipboard');await navigator.clipboard.writeText(url);status.textContent='招待状のURLをコピーしました。LINEなどで共有できます。'}catch(e){status.textContent='コピーできない場合は、次のURLをコピーしてください：'+url;status.style.overflowWrap='anywhere'}})})();
+(()=>{if(new URLSearchParams(location.search).get('share')==='1')return;const gate=document.getElementById('gate'),letter=document.getElementById('letter-page'),btn=document.getElementById('open-invitation'),heading=document.getElementById('letter-title'),copy=document.getElementById('copy-invite'),status=document.getElementById('copy-status'),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let opened=false;document.body.classList.add('js-ready');letter.hidden=true;copy.hidden=false;if(!reduced){const field=document.getElementById('particles');for(let i=0;i<25;i++){const p=document.createElement('span');p.className='spark';p.style.setProperty('--size',(Math.random()*3+2)+'px');p.style.setProperty('--left',Math.random()*100+'%');p.style.setProperty('--delay',-Math.random()*9+'s');p.style.setProperty('--time',(7+Math.random()*7)+'s');p.style.setProperty('--drift',(-45+Math.random()*90)+'px');field.append(p)}}function showLetter(){gate.hidden=true;letter.hidden=false;letter.classList.add('reveal');window.scrollTo({top:0,behavior:'instant'});heading.focus({preventScroll:true});}btn.addEventListener('click',()=>{if(opened)return;opened=true;btn.setAttribute('aria-expanded','true');btn.disabled=true;if(reduced){showLetter();return}document.body.classList.add('opening');setTimeout(()=>document.body.classList.add('finish'),900);setTimeout(showLetter,1300)});copy.addEventListener('click',async()=>{const url='https://bni-danjiri.jp/summit2027/invite.html';try{if(!navigator.clipboard)throw Error('clipboard');await navigator.clipboard.writeText(url);status.textContent='招待状のURLをコピーしました。LINEなどで共有できます。'}catch(e){status.textContent='コピーできない場合は、次のURLをコピーしてください：'+url;status.style.overflowWrap='anywhere'}})})();
+</script>
+<script id="line-card-share-script">
+(()=>{'use strict';
+  const LIFF_ID = '2013425937-4kH1Ifyc'; // Set only to the public LIFF ID issued to this Summit application.
+  const INVITE = 'https://bni-danjiri.jp/summit2027/invite.html';
+  const SHARE_PAGE = INVITE+'?share=1';
+  const IMAGE = 'https://bni-danjiri.jp/summit2027/assets/ogp-invitation-20261224.jpg';
+  const MESSAGE={type:'flex',altText:'特別招待状｜ビジネス未来サミット2027 2027年2月3日（水）',contents:{
+    type:'bubble',size:'mega',
+    hero:{type:'image',url:IMAGE,size:'full',aspectRatio:'40:21',aspectMode:'fit',action:{type:'uri',label:'特別招待状を開封する',uri:INVITE}},
+    body:{type:'box',layout:'vertical',paddingAll:'16px',spacing:'sm',backgroundColor:'#FFFDF9',contents:[
+      {type:'text',text:'ビジネス未来サミット2027',size:'lg',weight:'bold',color:'#83001D',wrap:true},
+      {type:'text',text:'2027.2.3（水）｜大阪',size:'sm',weight:'bold',color:'#51433D',wrap:true},
+      {type:'text',text:'あなたの事業に、次の一手を。',size:'sm',color:'#403935',wrap:true}]},
+    footer:{type:'box',layout:'vertical',paddingAll:'12px',backgroundColor:'#FFFDF9',contents:[
+      {type:'button',style:'primary',height:'md',color:'#B4002B',action:{type:'uri',label:'特別招待状を開封する',uri:INVITE}},
+      {type:'text',text:'BNIだんじりチャプター',align:'center',size:'xxs',color:'#76665F',margin:'md',wrap:true}]}
+  }};
+  if(new URLSearchParams(location.search).get('share')!=='1')return;
+  const section=document.getElementById('share-page'),gate=document.getElementById('gate'),letter=document.getElementById('letter-page'),button=document.getElementById('send-line-card'),status=document.getElementById('share-status'),fallback=document.getElementById('share-fallback');
+  gate.hidden=true;letter.hidden=true;section.hidden=false;
+  fallback.href='https://line.me/R/share?text='+encodeURIComponent(INVITE);
+  let busy=false, ready=false;
+  function setStatus(value){status.textContent=value;}
+  function loadSdk(){return new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src='https://static.line-scdn.net/liff/edge/2/sdk.js';tag.async=true;const timer=setTimeout(()=>reject(Error('SDK timeout')),10000);tag.onload=()=>{clearTimeout(timer);resolve();};tag.onerror=()=>{clearTimeout(timer);reject(Error('SDK unavailable'));};document.head.append(tag);});}
+  async function init(){
+    if(!LIFF_ID){setStatus('正式なLINE連携の準備中です。');return;}
+    try{await loadSdk();await window.liff.init({liffId:LIFF_ID});ready=true;button.disabled=false;setStatus(window.liff.isLoggedIn()?'送信先を選択してください。':'送信ボタンを押すとLINEの認証に進みます。');}
+    catch(error){setStatus('LINE連携に接続できません。通常のURL共有をご利用いただけます。');}
+  }
+  button.addEventListener('click',async()=>{
+    if(!ready||busy)return;
+    busy=true;button.disabled=true;setStatus('送信先の選択画面を開いています。');
+    try{
+      if(!window.liff.isLoggedIn()){window.liff.login({redirectUri:SHARE_PAGE});return;}
+      if(!window.liff.isApiAvailable('shareTargetPicker')){setStatus('この環境ではカード送信が利用できません。LINEで開くか、通常のURL共有をご利用ください。');return;}
+      const result=await window.liff.shareTargetPicker([MESSAGE],{isMultiple:true});
+      setStatus(result&&result.status==='success'?'特別招待カードを送信しました。':'送信はキャンセルされました。');
+    }catch(error){setStatus('カードの送信を確認できませんでした。必要に応じてLINEのトークをご確認ください。');}
+    finally{busy=false;button.disabled=false;}
+  });
+  init();
+})();
 </script>
 </body>
 </html>
